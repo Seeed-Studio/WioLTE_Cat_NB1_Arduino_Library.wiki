@@ -3,8 +3,7 @@
 
 The Wio LTE Cat NB1 is combined with **STM32F405RGT6** and external **ublox MAX MQ8** GNSS chip and the **ublox SARA-R4 LTE Cat NB1** cellular module.
 
-<img src=https://raw.githubusercontent.com/lanselambor/WioLTE_Cat_NB1_Arduino_Library/master/img/WioLTE_Cat_NB1_Front.jpg width=400>
-<img src=https://raw.githubusercontent.com/lanselambor/WioLTE_Cat_NB1_Arduino_Library/master/img/WioLTE_Cat_NB1_Back.jpg width=450>
+<img src=https://raw.githubusercontent.com/lanselambor/WioLTE_Cat_NB1_Arduino_Library/master/img/WioLTE_Cat_NB1_Front.jpg width=400><img src=https://raw.githubusercontent.com/lanselambor/WioLTE_Cat_NB1_Arduino_Library/master/img/WioLTE_Cat_NB1_Back.jpg width=450>
 
 
 
@@ -51,6 +50,7 @@ The Wio LTE Cat NB1 is combined with **STM32F405RGT6** and external **ublox MAX 
 
 ## Application Ideas -->
 
+<img src=https://raw.githubusercontent.com/SeeedDocument/Wio_LTE_Cat_M1_NB-IoT_Tracker/master/img/h4.png>
 
 !!!Tip
     Use Grove modules to expand your application. There are 6 Grove connects on board. If this is your first time to hear about Grove, please put had on [Grove System](http://wiki.seeed.cc/Grove_System/) for more details. In brief, Groves is hundreds of sensor that in standard style, which is consist of sensors, actuators, displays as well as communication.
@@ -61,37 +61,55 @@ The Wio LTE Cat NB1 is combined with **STM32F405RGT6** and external **ublox MAX 
 
 ## Getting Started
 
-- [Install USB drive windows OS required](#Install_USB_driver)
-- [Using Arduino](#Using_Arduino)
-  - [Install Seeed STM32F4 Board]()
-  - [Upload Arduino sketch](#Upload_Arduino_sketch)
-  - [Example - GNSS](#Arduino_example_-_GNSS)
-  - [Example - SD Card](#Arduino_example_-_SD_Card)
-  - [Example - On board RGB LED](#Arduino_example_-_On_board_RGB_LED)
-  - [Example - Network RSSI](#Arduino_example_-_Network_RSSI)
-  - [Example - TCP](#Arduino_example_-_TCP)
-  - [Example - UDP](#Arduino_example_-_UDP)
-  - [Example - HTTP](#Arduino_example_-_HTTP)
-- [Using Espruino](#Using_Espruino)
-  - [Burning Espruino Firmware](#Burning_Expruino_Firmware) 
-  - [Install Espruino web IDE](#Install_Espruino_web_IDE)
-  - [How to use Espruino Web IDE](#How_to_use_Espruino_Web_IDE)
-  - [Espruino example - GPS](#Espruino_example_-_GPS)
-  - [Espruino example - TCP](#Espruino_example_-_TCP)
-  - [Espruino example - UDP](#Espruino_example_-_UDP)
-  - [Espruino example - Html](#Espruino_example_-_Html)
-  - [Example - Onboard RGB LED](#Espruino_example_-_Onboard_RGB_LED)
-  - [Example - SD Card ](#Espruino_example_-_SD_Card)
-  - [Example - Onboard RGB LED](#Espruino_example_-_Onboard_RGB_LED)
-  - [Example - Play with Grove Modules](#Espruino_example_-_Play_with_Grove_Modules)
-    - [Grove Button](#Grove_Button)
-    - [Grove Ralay](#Grove_Ralay)
-    - [Grove Light Sensor](#Grove_Light_Sensor)
-    - [Grove GPS](#Grove_GPS)
-    - [Grove 3-Axis Digital Accerlerometer(±16g)](#Grove_3-Axis_Digital_Accerlerometer(±16g))
-    - [Grove Servo](#Grove_Servo)
-    - [Grove Temperature&Humidity_Senseor](#Grove_Temperature&Humidity_Senseor)
-  - [Javascript APIs](#Javascript_APIs)
+- [Wio LTE Cat NB1](#wio-lte-cat-nb1)
+  - [Features](#features)
+  - [Specification](#specification)
+  - [Getting Started](#getting-started)
+    - [Install USB driver](#install-usb-driver)
+    - [Change DFU driver](#change-dfu-driver)
+    - [Using Arduino](#using-arduino)
+      - [Install Seeed STM32F4 Board](#install-seeed-stm32f4-board)
+      - [Upload Arduino sketch](#upload-arduino-sketch)
+      - [Arduino Example GNSS](#arduino-example-gnss)
+      - [Arduino Example SD Card](#arduino-example-sd-card)
+      - [Arduino Example On board RGB LED](#arduino-example-on-board-rgb-led)
+      - [Arduino Example Network RSSI](#arduino-example-network-rssi)
+      - [Arduino Example TCP](#arduino-example-tcp)
+      - [Arduino Example UDP](#arduino-example-udp)
+      - [Arduino Example HTTP](#arduino-example-http)
+      - [Arduino Example MQTT Subscribe](#arduino-example-mqtt-subscribe)
+      - [Arduino Example MQTT Publish](#arduino-example-mqtt-publish)
+      - [Arduino Example CoAP Client](#arduino-example-coap-client)
+      - [Arduino Example CoAP Server](#arduino-example-coap-server)
+    - [Using Espruino](#using-espruino)
+      - [Burning Espruino Firmware](#burning-espruino-firmware)
+      - [Install Espruino web IDE](#install-espruino-web-ide)
+      - [How to use Espruino Web IDE](#how-to-use-espruino-web-ide)
+      - [How to load modules](#how-to-load-modules)
+        - [Espruino Web IDE](#espruino-web-ide)
+        - [Load Module - the default mechanism](#load-module---the-default-mechanism)
+        - [Load Module from Github](#load-module-from-github)
+        - [Load Module from NPM](#load-module-from-npm)
+        - [Load Module from local folder](#load-module-from-local-folder)
+        - [Stand-alone Espruino](#stand-alone-espruino)
+        - [Internet-enabled Espruino](#internet-enabled-espruino)
+        - [Espruino example GPS](#espruino-example-gps)
+        - [Espruino example TCP](#espruino-example-tcp)
+        - [Espruino example UDP](#espruino-example-udp)
+        - [Espruino example Html](#espruino-example-html)
+      - [Espruino example Onboard RGB LED](#espruino-example-onboard-rgb-led)
+      - [Espruino example SD Card](#espruino-example-sd-card)
+      - [Espruino example Grove Modules](#espruino-example-grove-modules)
+        - [Grove Button](#grove-button)
+        - [Grove Ralay](#grove-ralay)
+        - [Grove Light Sensor](#grove-light-sensor)
+        - [Grove GPS](#grove-gps)
+        - [Grove 3Axis Digital Accerlerometer(±16g)](#grove-3axis-digital-accerlerometer16g)
+        - [Grove Servo](#grove-servo)
+        - [Grove Temperature&Humidity Senseor](#grove-temperaturehumidity-senseor)
+      - [Javascript APIs](#javascript-apis)
+  - [FAQ](#faq)
+  - [Resource](#resource)
 
 
 
@@ -136,7 +154,7 @@ https://raw.githubusercontent.com/Seeed-Studio/Seeed_Platform/master/package_see
 
 <img src=https://raw.githubusercontent.com/lanselambor/WioLTE_Cat_NB1_Arduino_Library/master/img/Arduino_Upload_Sketch.jpg width=400>
 
-#### Arduino Example - GNSS
+#### Arduino Example GNSS
 
 - Step 1. Plug the Nano SIM card into Nano SIM slot, near PCB board side.
 - Step 2. Select File--> Examples-->WioLTE_Cat_NB1_Arduino_Library-->GNNS-->GNSS sketch.
@@ -203,7 +221,7 @@ $GNGLL,,,,,,V,N*7A
 
 
 
-#### Arduino Example - SD Card
+#### Arduino Example SD Card
 
 - Step 1. Plug micro SD card to the SD card slot.
 - Step 2. Select File--> Examples-->SD-->CardInfo sketch.
@@ -324,7 +342,7 @@ Files found on the card (name, date and size in bytes):
 
 ```
 
-#### Arduino Example - On board RGB LED
+#### Arduino Example On board RGB LED
 
 - Step 1. Select File--> Examples-->WioLTE_Cat_NB1_Arduino_Library-->Seeed_WS2812b sketch.
 - Step 2. Press and hold BOOT button at back side of the Wio LTE and plug the USB to PC.
@@ -344,7 +362,7 @@ WS2812 strip = WS2812(LEN_NUM, ublox.RGB_LED_PIN);
 
 void setup() {
   // Set RGB LED power pin high
-  ublox.enableRGBPower();
+  ublox.turnOnRGBPower();
   strip.begin();
   strip.brightness = 20;
 }
@@ -358,7 +376,7 @@ void loop() {
 - Step 7. Press **RST**, then you can see the on board RGB LED work.
 
 
-#### Arduino Example - Network RSSI
+#### Arduino Example Network RSSI
 
 ```C
 #include <ublox_sara_r4.h>
@@ -370,9 +388,10 @@ void setup() {
   
   SerialDebug.println("Begin...");
   ublox.powerOn();
-  while(false == ublox.Check_If_Power_On()){
-    SerialDebug.println("Waitting for module to alvie...");
-    delay(1000);
+  SerialDebug.print("Waitting for module to alvie...");
+  while(false == ublox.isAlive()){
+    SerialDebug.print(".");
+    delay(100);
   }  
   SerialDebug.println("Power On O.K!");
 
@@ -382,28 +401,336 @@ void setup() {
 }
 
 void loop() {
-	int signal;
-	if(ublox.getSignalStrength(&signal)) {
-		SerialDebug.print("RSSI: ");
-		SerialDebug.println(signal, DEC);
-	} else {
-		SerialDebug.print("Error");
-	}
+    int signal;
+    if(ublox.getSignalStrength(&signal)) {
+        SerialDebug.print("RSSI: ");
+        SerialDebug.println(signal, DEC);
+    } else {
+        SerialDebug.print("Error");
+    }
 
-	delay(1000);
- 
+    delay(1000);
 }
+
 ```
 
 
-#### Arduino Example - TCP
+#### Arduino Example TCP
+
+```c
+#include <ublox_sara_r4.h>
+
+Ublox_sara_r4 ublox = Ublox_sara_r4();
+
+char *server = "host";
+uint16_t port = 1234;
+int sockId = -1;
+
+void setup() {
+  Log_info("Begin...");
+  ublox.powerOn();
+  Log_info("Waitting for module to alvie...");
+  while(false == ublox.isAlive()){
+    Log(".");
+    delay(100);
+  } 
+  Logln(); 
+
+  Log_info("Initializing network...");
+  while(!ublox.network_Init(30000)) { 
+    Log_error("Network initialize timeout.");
+  }
+  Log_info("APN: " + String(ublox._apn));
+  Log_info("Local IP: " + String(ublox._str_ip));
+  Log_info("Operator: " + String(ublox._operator));
+  Log_info("Network attached.");
+
+  // This method is import for setting transparent session
+  // use disableDirectLinkMode() to use nontransparent session  
+  ublox.enableDirectLinkMode();
+
+  if(-1 == (sockId = ublox.createSocket(TCP))) {
+    Log_error("Create socket error!");
+    return;
+  }
+  if(!ublox.sockConnect(sockId, server, port)) {
+    Log_error("connect to server failed.");
+  } 
+  Log_info("Sent TCP message in direct link mode.");
+
+}  
+
+void loop() {
+  static uint8_t tries = 0;
+  String str_msg = "ublox random number " + String(random(0,100));
+
+  ublox.socketWrite((uint8_t *)str_msg.c_str(), (uint16_t)str_msg.length());
+  Log_info("Send msg: " + str_msg);
+
+  tries++;
+  if(tries > 5) {
+    if(ublox.sockClose(sockId)) {
+      Log_info("Close socket.");
+    }
+    Log_info("Enter AT command mode.");
+    while(true) AT_bypass();
+  }
+
+  delay(2000);
+}
+
+
+```
+
+#### Arduino Example UDP
+```c
+#include <ublox_sara_r4.h>
+
+Ublox_sara_r4 ublox = Ublox_sara_r4();
+
+char *server = "host";
+uint16_t port = 1234;
+int sockId = -1;
+
+void setup() {
+  Log_info("Begin...");
+  
+  ublox.powerOn();
+  Log_info("Waitting for module to alvie...");
+  while(false == ublox.isAlive()) {
+    Log(".");
+    delay(100);
+  }  
+  Logln("");
+
+  Log_info("Initializing network..");
+  while(!ublox.network_Init(30000)) { 
+    Log_error("Network initialize timeout.");
+  }
+  Log_info("APN: " + String(ublox._apn));
+  Log_info("Local IP: " + String(ublox._str_ip));
+  Log_info("Operator: " + String(ublox._operator));
+  Log_info("Network attached.");
+  
+  if(-1 == (sockId = ublox.createSocket(UDP))) {
+    Log_error("Create socket error!");
+  }
+  Log("[INFO] Create socket id: ");
+  Logln(sockId);
+
+  ublox.enableDirectLinkMode();
+  if(!ublox.sockConnect(sockId, server, port)) {
+    Log_error("connect to server failed.");
+  }
+  Log_info("Sent UDP message in direct link mode.");
+}  
+
+void loop() {
+  static uint8_t tries = 0;
+
+  String str_msg = "ublox random number " + String(random(0,100));
+
+  ublox.socketWrite((uint8_t *)str_msg.c_str(), (uint16_t)str_msg.length());
+  Log_info("Send msg: " + str_msg);
+
+  tries++;
+  if(tries > 5) {
+    if(ublox.sockClose(sockId)) {
+      Log_info("Close socket.");
+    }
+    while(true) AT_bypass();
+  }
+
+  delay(2000);
+}
+
+
+```
+
+#### Arduino Example HTTP
 To-DO
 
-#### Arduino Example - UDP
-To-DO
+#### Arduino Example MQTT Subscribe
 
-#### Arduino Example - HTTP
-To-DO
+```c
+#include <Arduino.h>
+
+#include <math.h>
+
+#include <ublox_sara_r4.h>
+#include <ublox_sara_r4_mqtt.h>
+#include <UART_Interface.h>
+
+#define PRE_FIX  "[MQTT] "
+
+MQTT mqtt;
+Ublox_sara_r4 ublox = Ublox_sara_r4();
+
+char *server = "server name or IP";
+uint16_t port = 1883;
+char *topic = "Heat";
+
+void messageReceived(char* cb_topic, char* cb_msg) {
+  Logln(PRE_FIX"incoming msg: ");
+  Log("Topic: "); Logln(cb_topic);
+  Log("Msg: "); Logln(cb_msg);
+}
+
+void setup() {
+  Log_info("Begin...");
+  
+  ublox.powerOn();
+  Log_info("Waitting for module to alive...");
+  while(false == ublox.isAlive()) {
+    Log(".");
+    delay(100);
+  }
+  Logln();  
+
+  Log_info("Initializing network");  
+  if(!ublox.network_Init(30000)) { 
+    Log_error("Network initialize timeout.");
+    return;
+  }
+
+  // Set MQTT server 
+  if(mqtt.setServer(server, port)) {
+    Logln(PRE_FIX"Set mqtt server success.");
+  } else {
+    Log_error("Set mqtt server failed");
+  }
+  
+  // Set will
+  if(!mqtt.setWill("Heat", "ublox n/r410")) {
+    Log_error("Set MQTT will failed");
+    return;
+  } else {
+    Logln(PRE_FIX"Set MQTT will success.");
+  }
+
+  // Connect to server
+  Logln(PRE_FIX"Connecting to server: " + String(server));
+  while(!mqtt.connect()) {}
+  Logln(CRLF PRE_FIX"Connected\n\r");
+
+  // Set subscribe
+  if(mqtt.subscribe("Heat")) {
+    Logln(PRE_FIX"mqtt subscribe topic: " + String(topic));
+  } else {
+    Log_error("mqtt subscribe failed");
+  }
+
+  mqtt.onMessage(messageReceived);
+
+}  
+
+void loop() {  
+    if(mqtt.loop()) {
+    return;
+  }
+
+  if(mqtt.subscribe("Heat")) {
+    Logln(PRE_FIX"mqtt subscribe topic: " + String(topic));
+  } else {
+    Log_error("mqtt subscribe failed");
+  }
+
+}
+
+```
+
+#### Arduino Example MQTT Publish
+```c
+#include <Arduino.h>
+
+#include <math.h>
+
+#include <ublox_sara_r4.h>
+#include <ublox_sara_r4_mqtt.h>
+#include <UART_Interface.h>
+
+#define PRE_FIX  "[MQTT] "
+
+MQTT mqtt;
+Ublox_sara_r4 ublox = Ublox_sara_r4();
+
+char *server = "server name or IP";
+uint16_t port = 1883;
+
+void setup() {
+  Log_info("Begin...");
+  
+  ublox.powerOn();
+  Log_info("Waitting for module to alive...");
+  while(false == ublox.isAlive()) {
+    Log(".");
+    delay(100);
+  }  
+  Logln();
+
+  Log_info("Initializing network...");  
+  if(!ublox.network_Init()) { 
+    Log_error("Network initialize timeout.");
+    return;
+  }
+
+  // Set MQTT server 
+  if(!mqtt.setServer(server, port)) {
+    Log_error("Set MQTT server failed");
+    return;
+  } else {
+    Logln(PRE_FIX"Set MQTT server success.");
+  }
+
+  // Set will
+  if(!mqtt.setWill("Heat", "ublox n/r410")) {
+    Log_error("Set MQTT will failed");
+    return;
+  } else {
+    Logln(PRE_FIX"Set MQTT will success.");
+  }
+
+  // Connect to server
+  Logln(PRE_FIX"Connecting to server: " + String(server));
+  while(!mqtt.connect()) {}
+  Logln(CRLF PRE_FIX"Connected\n\r");
+}  
+
+void loop() 
+{        
+  static uint8_t tries = 0;  
+  const char *topic = "Heat";
+  String msg = String(random(2000, 3000)*1.0/100.0) + " degree";
+  
+    
+  if(mqtt.publish(topic, msg.c_str())) {
+    Logln(PRE_FIX" published Topic " + String(topic) + " Messagea " + msg);  
+  } else {
+    Log_error("MQTT publish failed");
+    // while(true);
+  }
+
+  tries++;
+  if(tries > 5)
+  {
+    if(mqtt.disconnect()) {
+      Logln(PRE_FIX"Disconnect.");
+    }
+    Log_info("Enter AT command loop");
+    while(true) AT_bypass();
+  }
+  
+  delay(2000);
+}
+
+
+```
+
+#### Arduino Example CoAP Client
+TO-DO
+
+#### Arduino Example CoAP Server
+TO-DO
 
 ### Using Espruino
 
@@ -523,19 +850,19 @@ function loadModule(moduleName, callback) {
 }
 ```
 
-##### Espruino example - GPS
+##### Espruino example GPS
 TO-DO
 
-##### Espruino example - TCP
+##### Espruino example TCP
 To-Do
 
-##### Espruino example - UDP
+##### Espruino example UDP
 To-Do
 
-##### Espruino example - Html
+##### Espruino example Html
 To-Do
 
-#### Espruino example - Onboard RGB LED
+#### Espruino example Onboard RGB LED
 
 - Step 1. Config the R, G, B numbers, the arrange is 0~255.
 - Step 2. Copy the code to IDE and upload to board.
@@ -566,7 +893,7 @@ setInterval(function() {
 }, 100);
 ```
 
-#### Espruino example - SD Card 
+#### Espruino example SD Card 
 ***Note: espruino firmware v1.94 is not support SD card drive, please use v1.93 or v1.96(May not released)***
 - Step 1. Plug a micro SD card to the card slot
 - Step 2. Copy the code to Espruino IDE and upload it.
@@ -588,7 +915,7 @@ fs.appendFileSync("hello.txt", "!!!");
 console.log(fs.readFileSync("hello.txt"));
 ```
 
-####  Espruino example - Grove Modules
+####  Espruino example Grove Modules
 
 ##### Grove Button
 - Step 1. Conenct Grove-Button to Wio LTE D38 port.
@@ -646,7 +973,7 @@ var gps = new (require('GPS')).connect(Serial1, function(data) {
 {  "time": "09:35:04", "lat": 30.69765, "lon": 104.05363833333, "fix": 1, "satellites": 6, "altitude": 537.1 }
 ```
 
-##### Grove 3-Axis Digital Accerlerometer(±16g)
+##### Grove 3Axis Digital Accerlerometer(±16g)
 - Step 1. Conenct Grove 3-Axis Digital Accerlerometer(±16g) to Wio LTE I2C port.
 - Step 2. Copy the code to IDE and upload to board.
 ```javascript
@@ -692,7 +1019,7 @@ setInterval(function(){
 },20);
 ```
 
-##### Grove Temperature&Humidity_Senseor
+##### Grove Temperature&Humidity Senseor
 
 ```javascript
 WioLTE.setGrovePower(true);
@@ -761,11 +1088,6 @@ For more info, please refer to [Wio_LTE_Module](http://www.espruino.com/modules/
 - geoLocGet(callback) - Get last location
 - geoLocConvert(callback(err,latlong)) - Get last location as latitude/longitude
 - board.SMS - SMS functionality with init/read/send/list/delete functions based on the [[ATSMS]] module
-- board.Call, with:
-  - call(number, callback)
-  - answer(callback)
-  - hangup(callback)
-  - handleRing(boolean) - if trie, will call any function added with board.on('RING', ...)
 - sleep(callback) -  LTE modem get into sleep mode, it can save about 100mA
 - wake(callback) -  LTE modem wake up from sleep mode
 
